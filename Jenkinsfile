@@ -16,7 +16,7 @@ pipeline {
 	  }
       stage('Deploy Step') {
           steps {
-              withDockerRegistry([ credentialsId: "docker-hub-creds", ur1:""]) {
+              withDockerRegistry([ credentialsId: "docker-hub-creds", url:""]) {
                sh 'docker pull gaganaj/mvn_docker: $BUILD_NUMBER'
 			  }
               sh 'docker rm -f tom_docker'
