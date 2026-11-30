@@ -2,4 +2,10 @@
 /target
 .classpath
 .project
-.settings
+.settingsapache-tomcat-8.5.64-deployer.tar.gz
+apache-tomcat-8.5.64-deployer/
+target/
+*.class
+*.war
+.idea/
+*.iml
