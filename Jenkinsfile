@@ -12,13 +12,6 @@ pipeline {
             }
         }
 
-        stage('Build WAR') {
-            steps {
-                // Produces target/*.war
-                sh 'mvn -B clean package -DskipTests'
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh "docker build -t gaganaj/mvn_docker:${BUILD_NUMBER} ."
