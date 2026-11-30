@@ -16,14 +16,14 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh "docker build -t ${gaganaj/mvn_dockerE}:${BUILD_NUMBER} ."
+                sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
 
         stage('Push Docker Image') {
             steps {
                 withDockerRegistry(credentialsId: 'docker-hub-creds', url: '') {
-                    sh "docker push ${gaganaj/mvn_docker}:${BUILD_NUMBER}"
+                    sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
                 }
             }
         }
@@ -32,7 +32,7 @@ pipeline {
             steps {
                 sh """
                     docker rm -f tom_docker || true
-                    docker run -d -p 8070:8080 --name tom_docker ${gaganaj/mvn_docker}:${BUILD_NUMBER}
+                    docker run -d -p 8070:8080 --name tom_docker ${IMAGE_NAME}:${IMAGE_TAG}
                 """
             }
         }
@@ -40,8 +40,7 @@ pipeline {
 
     post {
         always {
-            sh "docker rmi ${gaganaj/mvn_docker}:${BUILD_NUMBER} || true"
+            sh "docker rmi ${IMAGE_NAME}:${IMAGE_TAG} || true"
         }
     }
 }
-
